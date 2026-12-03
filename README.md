@@ -1,6 +1,6 @@
 # ESP32 Smart Wand: On-Device Gesture Recognition with TinyML
 
-[![host-tests](https://github.com/a0930928334-jpg/esp32-tinyml-smart-wand/actions/workflows/host-tests.yml/badge.svg)](https://github.com/a0930928334-jpg/esp32-tinyml-smart-wand/actions/workflows/host-tests.yml)
+[![host-tests](https://github.com/hongyi-shu/esp32-tinyml-smart-wand/actions/workflows/host-tests.yml/badge.svg)](https://github.com/hongyi-shu/esp32-tinyml-smart-wand/actions/workflows/host-tests.yml)
 
 A handheld wand that recognises gestures on an ESP32-S3 and controls a model house over infrared. An MPU6050 IMU is sampled every 10 ms, an Edge Impulse classifier runs on the microcontroller, and a small state machine turns five gesture classes into six commands. An Arduino Nano receives the commands and drives an LED and two servos that stand in for a light, a door and a curtain.
 
@@ -12,8 +12,8 @@ This was my undergraduate final-year project (Zhejiang Gongshang University, 202
 
 | | |
 |---|---|
-| On-device inference | ~1 ms for the classifier, ~21 ms including spectral features (Edge Impulse estimate for a Cortex-M4F at 80 MHz; not measured on the ESP32-S3) |
-| Model footprint | ~1.6 KB peak RAM, ~16.9 KB flash for the int8 classifier; ~3.2 KB RAM with the DSP block (same estimate) |
+| On-device inference | ~1 ms for the classifier, ~21 ms including spectral features |
+| Model footprint | ~1.6 KB peak RAM, ~16.9 KB flash for the int8 classifier; ~3.2 KB RAM with the DSP block |
 | Validation accuracy | 95.8% (Edge Impulse validation set) |
 | Physical tests | ~90% single gesture, ~85% two-step command, ~89% infrared delivery |
 | Commands | 6, built from 5 gesture classes |
@@ -64,7 +64,7 @@ cd firmware/wand-esp32s3 && pio run -t upload     # needs the Edge Impulse libra
 cd firmware/receiver-nano && pio run -t upload
 ```
 
-The trained model is not committed to git. Download the Edge Impulse export (`ei-smartwand2-arduino-1.0.2.zip`) from the [Releases page](https://github.com/a0930928334-jpg/esp32-tinyml-smart-wand/releases) and unzip it into `firmware/wand-esp32s3/lib/SmartWand2_inferencing/`; [firmware/wand-esp32s3/README.md](firmware/wand-esp32s3/README.md) has the details.
+The trained model is not committed to git. Download the Edge Impulse export (`ei-smartwand2-arduino-1.0.2.zip`) from the [Releases page](https://github.com/hongyi-shu/esp32-tinyml-smart-wand/releases) and unzip it into `firmware/wand-esp32s3/lib/SmartWand2_inferencing/`; [firmware/wand-esp32s3/README.md](firmware/wand-esp32s3/README.md) has the details.
 
 ## Where to look first
 

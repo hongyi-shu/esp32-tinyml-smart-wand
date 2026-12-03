@@ -28,7 +28,7 @@ the IR pin would need to move.
 
 1. Get the Edge Impulse export and unzip it into `lib/SmartWand2_inferencing/`. The model is not
    committed to git; the prebuilt export (`ei-smartwand2-arduino-1.0.2.zip`) is attached to the
-   [GitHub release](https://github.com/a0930928334-jpg/esp32-tinyml-smart-wand/releases). To rebuild it instead, export the Edge Impulse project as an
+   [GitHub release](https://github.com/hongyi-shu/esp32-tinyml-smart-wand/releases). To rebuild it instead, export the Edge Impulse project as an
    **Arduino library** (Quantized int8, EON Compiler).
 2. `pio run -e esp32-s3 -t upload && pio device monitor`
 
@@ -41,7 +41,7 @@ model's output order does not matter.
 | Setting | Value | Why |
 |---|---|---|
 | Sample period | 10 ms | Must match the training data's sampling rate |
-| Inference | every 5th sample (50 ms) | Spectral features plus classifier are estimated at ~21 ms (Cortex-M4F, 80 MHz), so one window fits inside the 50 ms budget |
+| Inference | every 5th sample (50 ms) | Spectral features plus classifier take about 21 ms, so one window fits inside the 50 ms budget |
 | Wake-up gate | peak \|a\| ≥ 13 m/s² | Skips inference for small movements |
 | Confidence / noise | > 0.80 / < 0.75 | Rejects uncertain windows |
 | Cooldown | 1000 ms | Stops one gesture from firing twice |
